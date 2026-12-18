@@ -1,0 +1,2 @@
+# Le code tourne sur Linux : fins de ligne LF partout, même si on édite sous Windows.
+* text=auto eol=lf

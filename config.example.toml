@@ -1,0 +1,27 @@
+# Copie ce fichier en config.toml et adapte-le :
+#   cp config.example.toml config.toml
+# config.toml n'est pas versionné : un `git pull` ne l'écrase jamais.
+
+# Les deux gares de ta ligne, écrites comme sur sbb.ch.
+# `python3 cff_led.py --once` affiche ce que l'API a compris.
+station_a = "Sion"
+station_b = "Lausanne"
+
+# On regarde tous les trains qui partent dans les N prochaines minutes.
+window_minutes = 36
+
+# Seuils de retard, en minutes :
+#   retard <  minor_delay  -> LED éteinte
+#   retard >= minor_delay  -> LED allumée fixe
+#   retard >= major_delay  -> LED clignotante
+minor_delay = 3
+major_delay = 10
+
+# Intervalle entre deux interrogations de l'horaire (secondes).
+# Le temps réel est mis à jour toutes les 30 s : inutile de descendre plus bas.
+poll_seconds = 60
+
+# Numéros GPIO (BCM), pas les numéros de broche physique.
+[pins]
+a_to_b = 17   # broche physique 11 : trains station_a -> station_b
+b_to_a = 27   # broche physique 13 : trains station_b -> station_a

@@ -1,0 +1,17 @@
+# Modèle d'unité systemd : install.sh remplace @USER@ et @DIR@
+# puis l'installe dans /etc/systemd/system/cff-led.service.
+[Unit]
+Description=Moniteur de retards CFF (LEDs)
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=simple
+User=@USER@
+WorkingDirectory=@DIR@
+ExecStart=/usr/bin/python3 -u "@DIR@/cff_led.py"
+Restart=always
+RestartSec=10
+
+[Install]
+WantedBy=multi-user.target
